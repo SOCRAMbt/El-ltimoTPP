@@ -1,4 +1,4 @@
-# MANUAL-STEPS.md — AI-OFFICE Hardening Release (v5.1.0)
+# MANUAL-STEPS.md — AI-OFFICE Hardening Release (v5.2.0)
 
 > **Ejecutar SOLO por Marcos (humano) tras merge + CI verde + gates locales verdes**
 > **NO ejecutar por agente autónomo** (Regla 4: PROHIBIDO npm publish, deprecate, gh release, settings GitHub/npm)
@@ -114,7 +114,7 @@ EOF
 )
 
 gh release edit v5.0.5 --notes-file <(cat <<'EOF'
-## v5.0.5 - Hardening Release
+## v5.0.5 - Hardening Release (Partial)
 ### Core
 - Execution model: ExecutionStatus/ExecutionResult types
 - Success derivation from verified result (exitCode + output)
@@ -153,12 +153,12 @@ EOF
 ## 6. Publicación (Solo vía OIDC, tras merge + CI verde)
 
 ```bash
-# 1. Merge changeset de versión (minor → 5.1.0 si cambia contrato público)
+# 1. Merge changeset de versión (minor → 5.2.0 para hardening completo)
 git checkout main && git pull
 # Changeset ya creado en PR, mergear
 
 # 2. Crear tag/release (trigger publish.yml)
-git tag v5.1.0 && git push origin v5.1.0
+git tag v5.2.0 && git push origin v5.2.0
 
 # 3. Verificar publish.yml corre SOLO vía OIDC (sin NPM_TOKEN)
 # 4. Verificar pestaña Provenance en cada paquete en npmjs.com

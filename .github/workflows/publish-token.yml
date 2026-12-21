@@ -37,12 +37,6 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
       - run: npm ci
-      - name: Diagnostico token npm
-        run: |
-          npm whoami || echo "WHOAMI_FAILED"
-          npm profile get --json 2>&1 | head -20 || echo "PROFILE_FAILED"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Build ${{ matrix.package }} con dependencias
         run: npx turbo run build --filter=${{ matrix.package }}...
       - name: Publicar ${{ matrix.package }}
